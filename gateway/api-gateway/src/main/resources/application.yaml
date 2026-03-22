@@ -1,0 +1,19 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: listing-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/listings/**
+          filters:
+            - StripPrefix=1
+        - id: booking-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/bookings/**
+          filters:
+            - StripPrefix=1
